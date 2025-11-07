@@ -11,5 +11,14 @@ const { title, excerpt, featuredImage, date, slug } = Astro.props;
 ---
 
 <article>
-    
+    <img src={featuredImage} alt={title} />
+    <div>
+        <h2>
+            <a href={`/post/${slug}`}>
+                {title}
+            </a>
+        </h2>
+        <p>{date}</p>
+        <p>{excerpt}</p>
+    </div>
 </article>
