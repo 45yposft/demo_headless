@@ -1,0 +1,20 @@
+---
+import Cards from "../../components/cards.astro";
+import Layout from "../../layout/layout.astro";
+import { getPostInfo } from "../../lib/wp";
+
+const slug = Astro.params.slug;
+if (!slug) return Astro.redirect("/404");
+
+const { title, content } = await getPostInfo(slug);
+
+export const prerender = false;
+
+---
+
+<Layout title={title}>
+    <article>
+        <h1>{title}</h1>
+        <div set:html={content} />
+    </article>
+</Layout>
