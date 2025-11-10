@@ -1,0 +1,51 @@
+---
+
+import "../styles/global.css"
+
+interface Props {
+    title: string
+    description?: string
+}
+
+const {
+    title,
+    description = "aaa",
+} = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content={description}>
+        <link rel="icon" type="img/svg+xml" href="/favicon.svg">
+        <title>Cursos Fyrescan</title>
+    </head>
+    <body>
+      <header>
+        <nav>
+            <div>
+                <ul>
+                    <li><a href="/">Desempleados</a></li>
+                    <li><a href="/">Empleados</a></li>
+                    <li><a href="/">Vuelta a la pagina principal</a></li>
+                </ul>
+            </div>
+        </nav>
+      </header>
+      <main>
+        <slot />
+      </main>
+      <footer>
+        <div>
+            <div>
+                <p>Copyright © 2023 Grupo Fyrescan. Todos los derechos reservados. Powered by Medialife Digital Support.</p>
+            </div>
+            <div>
+                <p>FINANCIADO POR LA UNIÓN EUROPEA CON EL PROGRAMA KIT DIGITAL POR LOS FONDOS NEXT GENERATION (EU) DEL MECANISMO DE RECUPERACIÓN Y RESILIENCIA</p>
+            </div>
+            <div></div>
+        </div>
+      </footer>
+    </body>
+</html>
